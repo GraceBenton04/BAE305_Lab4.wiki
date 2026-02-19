@@ -29,10 +29,11 @@ February ??, 2026
 5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in the video below. 
 <p align="center">
   <video width="50%" controls>
-    <source src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7652.mov" type="video/mp4">
+    <source src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7648.MOV" type="video/mp4">
+    Your browser does not support the video tag.
   </video>
 </p>
-<p align="center">Figure 2: PWM LED</p>
+<p align="center">Figure X: Description of your video</p>
 
 ### Part 3 – Controlling an LED with a Photoresistor
 
