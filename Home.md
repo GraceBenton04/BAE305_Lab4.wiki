@@ -26,101 +26,39 @@ February ??, 2026
 2. The AnalogReadSerial example was uploaded. The potentiometer was wired as follows: 5V → one outer pin, GND → other outer pin, A0 → center wiper.
 3. The Serial Monitor was opened at 9600 baud to observe analog readings 0–1023.
 4. We modified the code so the LED blinking delay was controlled by the potentiometer value.
-5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in the video below. 
-<p align="center">
-  <video width="50%" controls>
-    <source src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7648.MOV" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
+5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in Figure 2 below. 
+<img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7777.jpeg" width="50%">
 </p>
-<p align="center">Figure X: Description of your video</p>
+<p align="center">Figure 2: Part 2 Circuit</p>
 
 ### Part 3 – Controlling an LED with a Photoresistor
 
-The potentiometer was replaced with a photoresistor in series with a 10 kΩ resistor forming a voltage divider.
-
-Wiring:
-5V → photoresistor
-A0 → junction between photoresistor and resistor
-Resistor → ground
-
-Measured values:
-Minimum analog value with light: 9
-Maximum analog value with no light: 738
-
-We modified the code to turn the LED on only when light intensity was low:
-
-int lightValue = analogRead(A0);
-
-if(lightValue > 500){
-  digitalWrite(13, HIGH);
-}
-else{
-  digitalWrite(13, LOW);
-}
-
-
-This created a basic night-light system.
+1. In the Circuit the potentiometer was replaced with a photoresistor in series with a 10 kΩ resistor forming a voltage divider. The wiring was as follows:5V → photoresistor, A0 → junction between photoresistor and resistor, Resistor → ground, As Shown in Figure 3.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7655.jpeg" width="50%">
+</p>
+<p align="center">Figure 3: Part 3 Circuit</p>
+3. The Photoresistor was test by covering it with our figure and sleeve for no light and holding our phone flashlight up for lots of light.
+2. We modified the code to turn the LED on only when light intensity was low. This created a basic night-light system.
 
 ### Part 4 – LED Dimmer Using PWM
 
-The LED was moved to a PWM-capable pin (pin 9). The potentiometer circuit from Part 2 was reused.
-
-The analog value (0–1023) was mapped to PWM range (0–255):
-
-int sensorValue = analogRead(A0);
-int mappedValue = map(sensorValue, 0, 1023, 0, 255);
-analogWrite(9, mappedValue);
-
-
-An oscilloscope was connected to the LED pin to observe the PWM waveform.
-
-When the potentiometer knob was turned fully left and light was off, the oscilloscope showed a flat line (0% duty cycle). As the knob turned right, the pulse width increased. The step length of the waveform increased, increasing LED brightness.
+1. First, we readjusted the circuit, so the LED was moved to a PWM-capable pin, pin 9). The potentiometer circuit from Part 2 was reused.
+2. The analog value was mapped to PWM range 0–255 and 0-1023
+3. The oscilloscope was connected to the LED pin to observe the PWM waveform by placing the ground led on the short leg of the LED and the other lead onto the long leg of the LED, as shown in Figure 4.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7666.jpeg" width="50%">
+</p>
+<p align="center">Figure 4: Part 4 Circuit and Oscope</p>
 
 ## Results
-
-Part 1 Results:
-The LED stopped visibly blinking at a delay of 10 ms. Below this value, the human eye could no longer detect individual flashes.
-
-Part 2 Results:
-The potentiometer produced analog readings between 0 and 1023. Increasing the potentiometer resistance increased LED delay time. The Serial Monitor printed one value per loop iteration; increasing delay slowed the print frequency.
-
-Part 3 Results:
-Minimum detected value (with light): 9
-Maximum detected value (no light): 738
-
-The LED turned on when brightness decreased below the threshold. There was a very slight delay due to loop execution time and ADC sampling.
-
-Part 4 Results:
-The oscilloscope displayed a square wave PWM signal. As potentiometer position increased:
-• Duty cycle increased
-• Pulse width increased
-• LED brightness increased
-
-When the knob was fully left, the waveform flattened and the LED turned off.
+ In Part 1 the LED blinked, but the LED stopped visibly blinking at a delay of 10 ms. Below this value, the human eye could no longer detect individual flashes. In Part 2 the potentiometer produced analog readings between 0 and 1023. Increasing the potentiometer resistance increased LED delay time. The Serial Monitor printed one value per loop iteration; increasing delay slowed the print frequency. In Part 3 the minimum detected value, with light, was 9
+Maximum detected value, with no light, was 738.The LED turned on when brightness decreased below the threshold. There was a very slight delay due to loop execution time and ADC sampling. In Part 4, the oscilloscope displayed a square wave PWM signal. As potentiometer position increased so did the Duty cycle, pulse width, and the LED brightness. When the potentiometer knob was turned fully left and light was off, the oscilloscope showed a flat line, 0% duty cycle. As the knob turned right, the pulse width increased. The step length of the waveform increased, increasing LED brightness.
 
 ## Discussion
 
-Part 1 Discussion
-
-When the delay was reduced to 10 ms, the LED appeared continuously illuminated. This is due to persistence of vision, where the human eye cannot distinguish rapid changes in light intensity. This phenomenon plays an important role in television screens and movies, where rapidly changing frames appear as continuous motion.
-
-Part 2 Discussion
-
-An analog signal varies continuously over time and can take any value within a range. Examples include temperature, sound waves, and light intensity. A digital signal has only two discrete states: HIGH (1) and LOW (0). As the potentiometer increased the delay, the loop execution time increased, slowing the Serial Monitor refresh rate because values print once per loop cycle.
-
-Part 3 Discussion
-
-The LED did not turn on or off perfectly instantaneously. A small delay occurred due to program loop timing and ADC conversion speed. The system responds based on how quickly the loop executes and checks the light condition.
-
-Part 4 Discussion
-
-The oscilloscope showed that PWM does not change voltage amplitude; instead, it changes duty cycle. As the knob turned right, the on-time of the signal increased, increasing average voltage and LED brightness. When fully left, duty cycle approached 0%, producing a flat line.
-
-These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
+In Part 1 when the delay was reduced to 10 ms, the LED appeared continuously illuminated. This is due to persistence of vision, where the human eye cannot distinguish rapid changes in light intensity. This phenomenon plays an important role in television screens and movies, where rapidly changing frames appear as continuous motion. In part 2 an analog signal varies continuously over time and can take any value within a range. Examples include temperature, sound waves, and light intensity. A digital signal has only two discrete states: HIGH (1) and LOW (0). As the potentiometer increased the delay, the loop execution time increased, slowing the Serial Monitor refresh rate because values print once per loop cycle. In part 3 the LED did not turn on or off perfectly instantaneously. A small delay occurred due to program loop timing and ADC conversion speed. The system responds based on how quickly the loop executes and checks the light condition. In part 4 the oscilloscope showed that PWM does not change voltage amplitude; instead, it changes duty cycle. As the knob turned right, the on time of the signal increased, increasing average voltage and LED brightness. When fully left, duty cycle approached 0%, producing a flat line. These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
 
 ## Conclusion
 
-This laboratory exercise successfully introduced the fundamentals of microcontrollers using the Arduino platform. Through constructing and modifying circuits, we gained experience with digital outputs, analog inputs, serial communication, and PWM control. The measured analog values and observed PWM waveforms confirmed how microcontrollers interpret sensor inputs and generate controlled outputs.
-
-The lab demonstrated the practical relationship between code and physical systems. Understanding how loop timing affects output behavior and how PWM produces variable brightness is essential for real-world embedded system design. This lab provided foundational knowledge that will support more advanced microcontroller and automation applications in engineering systems.
+   This laboratory exercise successfully introduced the fundamentals of microcontrollers using the Arduino platform. Through constructing and modifying circuits, we gained experience with digital outputs, analog inputs, serial communication, and PWM control. The measured analog values and observed PWM waveforms confirmed how microcontrollers interpret sensor inputs and generate controlled outputs. The lab demonstrated the practical relationship between code and physical systems. Understanding how loop timing affects output behavior and how PWM produces variable brightness is essential for real-world embedded system design. This lab provided foundational knowledge that will support more advanced microcontroller and automation applications in engineering systems.
