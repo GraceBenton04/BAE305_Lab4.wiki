@@ -28,7 +28,7 @@ February ??, 2026
 4. We modified the code so the LED blinking delay was controlled by the potentiometer value.
 5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in Figure 2 below. 
 <p align="center">
-<img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7777.jpeg" width="50%">
+  <img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7777.jpeg" width="50%">
 </p>
 <p align="center">Figure 2: Part 2 Circuit</p>
 
