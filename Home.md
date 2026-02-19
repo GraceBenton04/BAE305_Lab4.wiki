@@ -1,16 +1,15 @@
 
 # The Brain: Microcontrollers
 Group Members: Grace Benton and Daniel Day
-Date Submitted: February ??, 2026
+February ??, 2026
 
 ## Introduction
 
-The purpose of this laboratory exercise was to become familiar with microcontrollers using the Arduino UNO (RedBoard) platform and Arduino IDE. The lab focused on understanding digital outputs, analog inputs, and pulse width modulation (PWM) by building and programming circuits that control an LED using timing, a potentiometer, and a photoresistor. Through these exercises, we explored how microcontrollers convert analog signals into digital values and how PWM can simulate analog output.
-
-In this lab, we first uploaded and modified a blinking LED program. We then used a potentiometer to control LED blinking time and analyzed serial data output. Next, we replaced the potentiometer with a photoresistor to create a light-sensitive system. Finally, we implemented PWM to build an LED dimmer and observed the waveform using an oscilloscope. The measured values and observed behavior confirmed our understanding of analog-to-digital conversion and PWM signal generation.
+   The purpose of this laboratory exercise was to learn how to use microcontrollers using the Arduino UNO platform and Arduino IDE. The lab focused on understanding digital outputs, analog inputs, and pulse width modulation (PWM) by building and programming circuits that control an LED using timing, a potentiometer, and a photoresistor. Through these exercises, we explored how microcontrollers convert analog signals into digital values and how PWM can simulate analog output. In this lab, we first uploaded and modified a blinking LED program. We then used a potentiometer to control LED blinking time and analyzed serial data output. Next, we replaced the potentiometer with a photoresistor to create a light-sensitive system. Finally, we implemented PWM to build an LED dimmer and observed the waveform using an oscilloscope. The measured values and observed behavior confirmed our understanding of analog-to-digital conversion and PWM signal generation.
 
 ## Methods
 ### Part 1 – Blinking an LED
+1. After opening the linked website with more information on the Arduino program we followed the schematic on the website and a 330 Ω resistor and LED were connected in series to digital pin 13 and ground, shown in Figure 1 below.
 
 The RedBoard was connected to a computer running the Arduino IDE. The board type was set to Arduino UNO and the correct COM port was selected. The Blink example program (File > Examples > Basics > Blink) was uploaded to the board.
 
