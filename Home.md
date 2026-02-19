@@ -3,14 +3,14 @@
 Group Members: Grace Benton and Daniel Day
 Date Submitted: February ??, 2026
 
-##Introduction
+## Introduction
 
 The purpose of this laboratory exercise was to become familiar with microcontrollers using the Arduino UNO (RedBoard) platform and Arduino IDE. The lab focused on understanding digital outputs, analog inputs, and pulse width modulation (PWM) by building and programming circuits that control an LED using timing, a potentiometer, and a photoresistor. Through these exercises, we explored how microcontrollers convert analog signals into digital values and how PWM can simulate analog output.
 
 In this lab, we first uploaded and modified a blinking LED program. We then used a potentiometer to control LED blinking time and analyzed serial data output. Next, we replaced the potentiometer with a photoresistor to create a light-sensitive system. Finally, we implemented PWM to build an LED dimmer and observed the waveform using an oscilloscope. The measured values and observed behavior confirmed our understanding of analog-to-digital conversion and PWM signal generation.
 
-##Methods
-###Part 1 – Blinking an LED
+## Methods
+### Part 1 – Blinking an LED
 
 The RedBoard was connected to a computer running the Arduino IDE. The board type was set to Arduino UNO and the correct COM port was selected. The Blink example program (File > Examples > Basics > Blink) was uploaded to the board.
 
@@ -28,7 +28,7 @@ Observed delay value: 10 ms
 
 When both delay values were reduced to 10 ms, the LED appeared continuously on due to persistence of vision.
 
-###Part 2 – Controlling an LED with a Potentiometer
+### Part 2 – Controlling an LED with a Potentiometer
 
 The AnalogReadSerial example was uploaded. The potentiometer was wired as follows:
 
@@ -51,7 +51,7 @@ delay(sensorValue);
 
 As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate.
 
-###Part 3 – Controlling an LED with a Photoresistor
+### Part 3 – Controlling an LED with a Photoresistor
 
 The potentiometer was replaced with a photoresistor in series with a 10 kΩ resistor forming a voltage divider.
 
@@ -78,7 +78,7 @@ else{
 
 This created a basic night-light system.
 
-###Part 4 – LED Dimmer Using PWM
+### Part 4 – LED Dimmer Using PWM
 
 The LED was moved to a PWM-capable pin (pin 9). The potentiometer circuit from Part 2 was reused.
 
@@ -93,7 +93,7 @@ An oscilloscope was connected to the LED pin to observe the PWM waveform.
 
 When the potentiometer knob was turned fully left and light was off, the oscilloscope showed a flat line (0% duty cycle). As the knob turned right, the pulse width increased. The step length of the waveform increased, increasing LED brightness.
 
-##Results
+## Results
 
 Part 1 Results:
 The LED stopped visibly blinking at a delay of 10 ms. Below this value, the human eye could no longer detect individual flashes.
@@ -115,7 +115,7 @@ The oscilloscope displayed a square wave PWM signal. As potentiometer position i
 
 When the knob was fully left, the waveform flattened and the LED turned off.
 
-##Discussion
+## Discussion
 
 Part 1 Discussion
 
@@ -135,7 +135,7 @@ The oscilloscope showed that PWM does not change voltage amplitude; instead, it 
 
 These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
 
-##Conclusion
+## Conclusion
 
 This laboratory exercise successfully introduced the fundamentals of microcontrollers using the Arduino platform. Through constructing and modifying circuits, we gained experience with digital outputs, analog inputs, serial communication, and PWM control. The measured analog values and observed PWM waveforms confirmed how microcontrollers interpret sensor inputs and generate controlled outputs.
 
