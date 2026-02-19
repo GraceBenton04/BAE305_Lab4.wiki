@@ -27,7 +27,12 @@ February ??, 2026
 3. The Serial Monitor was opened at 9600 baud to observe analog readings 0–1023.
 4. We modified the code so the LED blinking delay was controlled by the potentiometer value.
 5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in the video below. 
-
+<p align="center">
+  <video width="50%" controls>
+    <source src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7652.mov" type="video/mp4">
+  </video>
+</p>
+<p align="center">Figure 2: PWM LED</p>
 
 ### Part 3 – Controlling an LED with a Photoresistor
 
