@@ -14,45 +14,20 @@ February ??, 2026
   <img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7647.jpeg" width="50%">
 </p>
 <p align="center">Figure 1: Part 1 Circuit</p>
-
-The RedBoard was connected to a computer running the Arduino IDE. The board type was set to Arduino UNO and the correct COM port was selected. The Blink example program (File > Examples > Basics > Blink) was uploaded to the board.
-
-A 330 Ω resistor and LED were connected in series to digital pin 13 and ground.
-
-The Blink program consists of three major sections:
-
-Declarations – defines pin numbers and variables.
-setup() – runs once; initializes pin modes.
-loop() – runs continuously; turns LED on and off with delays.
-
-We modified the delay time in the loop() function to determine when the LED appeared constantly illuminated.
-
-Observed delay value: 10 ms
-
-When both delay values were reduced to 10 ms, the LED appeared continuously on due to persistence of vision.
+2. The Arduino board was connected to a computer.
+3. The Blink example program was pulled by going to File > Examples > Basics > Blink and then the board type was set to Arduino UNO and the correct COM port was selected. 
+4. The program was uploaded to the board. 
+5. We modified the delay time in the loop() function to determine when the LED appeared constantly illuminated and changed the observed delay value to 10 ms.
+6. When both delay values were reduced to 10 ms, the LED appeared continuously on due to persistence of vision.
 
 ### Part 2 – Controlling an LED with a Potentiometer
 
-The AnalogReadSerial example was uploaded. The potentiometer was wired as follows:
+1. Following the new linked website the circuit from part 1 was changed to add in the potentiometer. 
+2. The AnalogReadSerial example was uploaded. The potentiometer was wired as follows: 5V → one outer pin, GND → other outer pin, A0 → center wiper.
+3. The Serial Monitor was opened at 9600 baud to observe analog readings 0–1023.
+4. We modified the code so the LED blinking delay was controlled by the potentiometer value.
+5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in the video below. 
 
-5V → one outer pin
-GND → other outer pin
-A0 → center wiper
-
-The Serial Monitor was opened at 9600 baud to observe analog readings (0–1023).
-
-We modified the code so the LED blinking delay was controlled by the potentiometer value.
-
-Modified code snippet:
-
-int sensorValue = analogRead(A0);
-digitalWrite(13, HIGH);
-delay(sensorValue);
-digitalWrite(13, LOW);
-delay(sensorValue);
-
-
-As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate.
 
 ### Part 3 – Controlling an LED with a Photoresistor
 
