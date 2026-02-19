@@ -10,8 +10,11 @@ February ??, 2026
 ## Methods
 ### Part 1 – Blinking an LED
 1. After opening the linked website with more information on the Arduino program we followed the schematic on the website and a 330 Ω resistor and LED were connected in series to digital pin 13 and ground, shown in Figure 1 below.
-<img src="https://github.com/GraceBenton04/BAE305_Lab4/main/IMG_7647.jpeg" width="50%">
-![Figure 1: Part1 Circuit]
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7647.jpeg" width="50%">
+</p>
+<p align="center">Figure 1: Part 1 Circuit</p>
+
 The RedBoard was connected to a computer running the Arduino IDE. The board type was set to Arduino UNO and the correct COM port was selected. The Blink example program (File > Examples > Basics > Blink) was uploaded to the board.
 
 A 330 Ω resistor and LED were connected in series to digital pin 13 and ground.
