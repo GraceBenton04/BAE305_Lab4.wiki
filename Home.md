@@ -14,8 +14,8 @@ February 23, 2026
   <img src="https://raw.githubusercontent.com/GraceBenton04/BAE305_Lab4/main/IMG_7647.jpeg" width="50%">
 </p>
 <p align="center">Figure 1: Part 1 Circuit</p>
-2. The Arduino board was connected to a computer.
-3. The Blink example program was pulled by going to File > Examples > Basics > Blink and then the board type was set to Arduino UNO and the correct COM port was selected. 
+2. The Arduino board was connected to a computer.<br>
+3. The Blink example program was pulled by going to File > Examples > Basics > Blink and then the board type was set to Arduino UNO. The correct COM port was selected after checking in the computer setting which port it was. <br>
 4. The program, Code Block 1, was uploaded to the board.<br>
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ void loop() {
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 <br>
-5. We modified the delay time in the loop() function to determine when the LED appeared constantly illuminated and changed the observed delay value to 10 ms.
+5. We modified the delay time in the loop to determine when the LED appeared constantly illuminated and changed the observed delay value to 10 ms. It is necessary to reupload the updated program each time the value is changed.<br>
 6. When both delay values were reduced to 10 ms, the LED appeared continuously on due to persistence of vision.
 
 ### Part 2 – Controlling an LED with a Potentiometer
@@ -109,7 +109,7 @@ void loop() {
 ```
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 <br>
-3. The Serial Monitor was opened at 9600 baud to observe analog readings 0–1023.<br>
+3. The Serial Monitor was opened at a 9600 baud rate to observe analog readings 0–1023.<br>
 4. We modified the code, to that shown in Code Block 4, so the LED blinking delay was controlled by the potentiometer value.<br>
 5. As the potentiometer was turned, the delay increased or decreased, which also changed how frequently values printed to the Serial Monitor. Increasing the delay slowed the refresh rate, as shown in Figure 2 below. <br>
 <p align="center">
@@ -193,8 +193,7 @@ void loop() {
 
 ### Part 2
 
-In Part 2 the potentiometer produced analog readings between 0 and 1023. Increasing the potentiometer resistance increased LED delay time. The Serial Monitor printed one value per loop iteration; increasing delay slowed the print frequency. Code Block 4 is the modified code used 
-used to make the LED blink according to the reading from the potentiometer.
+In Part 2 the potentiometer produced analog readings between 0 and 1023. Increasing the potentiometer resistance increased LED delay time. As the LED delay time increased the total time it took to run the loop increased. The Serial Monitor printed one value per loop iteration; increasing the delay slowed the print frequency. Code Block 4 is the modified code used to make the LED blink according to the reading from the potentiometer. The change necessary to implement the reading is declaring sensorValue and
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 Code Block 4
@@ -208,6 +207,10 @@ void setup() {
 
 // the loop function runs over and over again forever
 void loop() {
+
+   // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+
   digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
    delay(sensorValue);                      // wait for a second
     digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
@@ -221,7 +224,7 @@ void loop() {
 
 ### Part 3
 
-In Part 3 the minimum detected value, with light, was 9 while the maximum detected value, with no light, was 738. The LED turned on when brightness decreased below the threshold. There was a very slight delay due to loop execution time and ADC sampling. Code Block 5 is the code we modified to be able to use the circuit as a night light. The difference from Code Block 4 is that there is an if else statement inside the loop that is always asking if the room is dark. When the brightness changes it will turn the LED on or off.
+In Part 3 the minimum detected value, with light, was 9 while the maximum detected value, with no light, was 738. The LED turned on when brightness decreased below the threshold. The threshold being the logic statement in the if path of the if else statement. There was a very slight delay due to loop execution time and ADC sampling. Code Block 5 is the code we modified to be able to use the circuit as a night light. The difference from Code Block 4 is that there is an if else statement inside the loop that is always asking if the room is dark. When the brightness changes it will turn the LED on or off.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 Code Block 5
@@ -235,6 +238,10 @@ void setup() {
 
 // the loop function runs over and over again forever
 void loop() {
+
+    // read the input on analog pin 0:
+   int sensorValue = analogRead(A0);
+
    if(sensorValue > 200) {
     digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
      }                    // wait for a second
@@ -283,20 +290,20 @@ void loop() {
 
 ### Part 1
 
-In Part 1 when the delay was reduced to 10 ms, as shown in Code Block 3, the LED appeared continuously illuminated. This is due to persistence of vision, where the human eye cannot distinguish rapid changes in light intensity. This phenomenon plays an important role in television screens and movies, where rapidly changing frames appear as continuous motion. 
+In Part 1 when the delay was reduced to 10 ms, as shown in Code Block 3, the LED appeared continuously illuminated. This is due to persistence of vision, where the human eye cannot distinguish rapid changes in light intensity. This phenomenon plays an important role in television screens and movies, where rapidly changing frames appear as continuous motion. Industry is chasing ever faster framerates for this reason. Consumers prefer the smoothest experience, especially in gaming where there is a lot of rapid movement.
 
 ### Part 2
 
-In part 2 an analog signal varies continuously over time and can take any value within a range. Examples an analog signal include temperature, sound waves, and light intensity. A digital signal has only two discrete states: HIGH (1) and LOW (0). As the potentiometer increased the delay, the loop execution time increased, slowing the Serial Monitor refresh rate because values print once per loop cycle. 
+In part 2 an analog signal varies continuously over time and can take any value within a range. Examples an analog signal include temperature, sound waves, and light intensity. A digital signal has only two discrete states: HIGH (1) and LOW (0) or on and off. As the potentiometer increased the delay, the loop execution time increased, slowing the Serial Monitor refresh rate significantly, because values print only once per loop cycle. 
 
 ### Part 3
 
-In part 3 the LED did not turn on or off perfectly instantaneously. A small delay occurred due to program loop timing and ADC conversion speed. The system responds based on how quickly the loop executes and checks the light condition. 
+In part 3 the LED did not turn on or off perfectly instantaneously. A small delay occurred due to program loop timing and ADC conversion speed. The system responds based on how quickly the loop executes and checks the light condition. Although, this loop was functioning faster than we could detect with our eyes. So, it appeared to immediately change when the potentiometer was put into light or darkness. The minimum detected value, with light, was 9 while the maximum detected value, with no light, was 738. This suggests that in even in darkness there was still some light getting through since the maximum value is 1023.
 
 
 ### Part 4
 
-In part 4 the oscilloscope showed that PWM does not change voltage amplitude; instead, it changes duty cycle. As the knob turned right, the on time of the signal increased, increasing average voltage and LED brightness. When fully left, duty cycle approached 0%, producing a flat line. These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
+In part 4 the oscilloscope showed that PWM does not change voltage amplitude; instead, it changes duty cycle. As the knob turned right, the on time of the signal increased, increasing average voltage and perceived LED brightness. When fully left, duty cycle approached 0%, producing a flat line. These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
 
 ## Conclusion
 
