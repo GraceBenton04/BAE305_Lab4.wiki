@@ -106,7 +106,7 @@ Maximum detected value, with no light, was 738.The LED turned on when brightness
 
 ### Part 1
 
-The program below is modified from that shown in Part 1 of [Methods](#Part-1-–Blinking-an-LED)
+The program below is modified from that shown in [Part 1](#part-1-–blinking-an-led) of Methods
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
