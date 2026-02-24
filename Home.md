@@ -16,7 +16,53 @@ February ??, 2026
 <p align="center">Figure 1: Part 1 Circuit</p>
 2. The Arduino board was connected to a computer.
 3. The Blink example program was pulled by going to File > Examples > Basics > Blink and then the board type was set to Arduino UNO and the correct COM port was selected. 
-4. The program was uploaded to the board. 
+4. The program was uploaded to the board. The code is below.<br>
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+```c++
+
+/*
+  Blink
+
+  Turns an LED on for one second, then off for one second, repeatedly.
+
+  Most Arduinos have an on-board LED you can control. On the UNO, MEGA and ZERO
+  it is attached to digital pin 13, on MKR1000 on pin 6. LED_BUILTIN is set to
+  the correct LED pin independent of which board is used.
+  If you want to know what pin the on-board LED is connected to on your Arduino
+  model, check the Technical Specs of your board at:
+  https://docs.arduino.cc/hardware/
+
+  modified 8 May 2014
+  by Scott Fitzgerald
+  modified 2 Sep 2016
+  by Arturo Guadalupi
+  modified 8 Sep 2016
+  by Colby Newman
+
+  This example code is in the public domain.
+
+  https://docs.arduino.cc/built-in-examples/basics/Blink/
+*/
+
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(10);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(10);                      // wait for a second
+}
+
+```
+------------------------------------------------------------------------------------------------------------------------------------------------------
+<br>
 5. We modified the delay time in the loop() function to determine when the LED appeared constantly illuminated and changed the observed delay value to 10 ms.
 6. When both delay values were reduced to 10 ms, the LED appeared continuously on due to persistence of vision.
 
@@ -58,7 +104,70 @@ Maximum detected value, with no light, was 738.The LED turned on when brightness
 
 ## Discussion
 
-In Part 1 when the delay was reduced to 10 ms, the LED appeared continuously illuminated. This is due to persistence of vision, where the human eye cannot distinguish rapid changes in light intensity. This phenomenon plays an important role in television screens and movies, where rapidly changing frames appear as continuous motion. In part 2 an analog signal varies continuously over time and can take any value within a range. Examples include temperature, sound waves, and light intensity. A digital signal has only two discrete states: HIGH (1) and LOW (0). As the potentiometer increased the delay, the loop execution time increased, slowing the Serial Monitor refresh rate because values print once per loop cycle. In part 3 the LED did not turn on or off perfectly instantaneously. A small delay occurred due to program loop timing and ADC conversion speed. The system responds based on how quickly the loop executes and checks the light condition. In part 4 the oscilloscope showed that PWM does not change voltage amplitude; instead, it changes duty cycle. As the knob turned right, the on time of the signal increased, increasing average voltage and LED brightness. When fully left, duty cycle approached 0%, producing a flat line. These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
+### Part 1
+
+The program below is modified from that shown in Part 1 of [Methods](Part-1)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+```c++
+
+/*
+  Blink
+
+  Turns an LED on for one second, then off for one second, repeatedly.
+
+  Most Arduinos have an on-board LED you can control. On the UNO, MEGA and ZERO
+  it is attached to digital pin 13, on MKR1000 on pin 6. LED_BUILTIN is set to
+  the correct LED pin independent of which board is used.
+  If you want to know what pin the on-board LED is connected to on your Arduino
+  model, check the Technical Specs of your board at:
+  https://docs.arduino.cc/hardware/
+
+  modified 8 May 2014
+  by Scott Fitzgerald
+  modified 2 Sep 2016
+  by Arturo Guadalupi
+  modified 8 Sep 2016
+  by Colby Newman
+  modified 11 Feb 2026
+  by Daniel Day & Grace Benton
+
+
+  https://docs.arduino.cc/built-in-examples/basics/Blink/
+*/
+
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(10);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(10);                      // wait for a second
+}
+
+```
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+<br>
+In Part 1 when the delay was reduced to 10 ms, the LED appeared continuously illuminated. This is due to persistence of vision, where the human eye cannot distinguish rapid changes in light intensity. This phenomenon plays an important role in television screens and movies, where rapidly changing frames appear as continuous motion. 
+
+### Part 2
+
+In part 2 an analog signal varies continuously over time and can take any value within a range. Examples include temperature, sound waves, and light intensity. A digital signal has only two discrete states: HIGH (1) and LOW (0). As the potentiometer increased the delay, the loop execution time increased, slowing the Serial Monitor refresh rate because values print once per loop cycle. 
+
+### Part 3
+
+In part 3 the LED did not turn on or off perfectly instantaneously. A small delay occurred due to program loop timing and ADC conversion speed. The system responds based on how quickly the loop executes and checks the light condition. 
+
+### Part 4
+
+In part 4 the oscilloscope showed that PWM does not change voltage amplitude; instead, it changes duty cycle. As the knob turned right, the on time of the signal increased, increasing average voltage and LED brightness. When fully left, duty cycle approached 0%, producing a flat line. These results demonstrate that PWM simulates analog output by varying duty cycle rather than voltage magnitude.
 
 ## Conclusion
 
